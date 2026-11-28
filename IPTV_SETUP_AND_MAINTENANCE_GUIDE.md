@@ -1,8 +1,8 @@
 # IPTV 直播源搭建与全自动化运维完整手册
 
-> **文档版本**: v2.6.0  
+> **文档版本**: v2.6.1  
 > **维护仓库**: [heme9999/iptv-live](https://github.com/heme9999/iptv-live)  
-> **更新时间**: 2026年11月21日  
+> **更新时间**: 2026年11月28日  
 > **订阅地址**:
 > - **GitHub 原生直链**: `https://raw.githubusercontent.com/heme9999/iptv-live/main/live.m3u`
 > - **jsDelivr 全球 CDN 加速**: `https://cdn.jsdelivr.net/gh/heme9999/iptv-live@main/live.m3u`
@@ -129,7 +129,7 @@ graph LR
 ```
 
 #### 1. 纯净源池置顶与黑名单隔离
-在 `scripts/sources_pool.json` 及 `live.m3u` 中，将经多次连测无重定向劫持的高速专线（如 `219.147.245.238:25480`、`120.76.248.139/live/bfgd/...`）设置为 **第 1 候选源（优先调度）**，以 `104.152.209.49:8181` 作为 **线路 2** 容灾备份；同时在 `HIJACK_BLOCKLIST` 中全网永久拉黑 `38.75.136.137`、`107.150.60.122`、`198.204.228.26` 等概率性 302 劫持中继。
+在 `scripts/sources_pool.json` 及 `live.m3u` 中，将经多次连测无重定向劫持的高速专线（如 `219.147.245.238:25480`、`120.76.248.139/live/bfgd/...`）设置为 **第 1 候选源（优先调度）**，以 `104.152.209.49:8181` 作为 **线路 2** 容灾备份；（v2.6.1 修订：2026年11月28日持续吞吐实测显示，`219.147.245.238`、`120.76.248.139` 与 `fuxin.yunjifei.top` 在 CCTV-5 / CCTV-5+ / CCTV-16 上持续速率低于实时速率或连接超时，`104.152.209.49:8181/720p` 三线均稳定高于 2.9x 实时速率；三台体育线路优先级对调，`104.152.209.49:8181` 为线路 1，原线路保留为线路 2；`tv.m3u` / `hk_tw.m3u` 的三台亦由单线补为双线。）同时在 `HIJACK_BLOCKLIST` 中全网永久拉黑 `38.75.136.137`、`107.150.60.122`、`198.204.228.26` 等概率性 302 劫持中继。
 
 #### 2. APTV 多线路无缝聚合规范
 为了让 APTV 能够识别为同一个频道的“多条备选线路”（显示为 `1/2 线路`、`2/2 线路`），在 M3U 编写时必须遵循以下语法规则：
@@ -176,6 +176,7 @@ graph LR
 **全量清库记录**：
 - `2026年11月8日`：对 `live.m3u`、`tv.m3u` 和 `sources_pool.json` 实施清库，剔除 `38.75.136.137` 和 `dsdq` 劫持源。
 - `2026年11月19日 (v2.5.0)`：全面清除会概率性 302 劫持医疗广告的 `107.150.60.122` / `198.204.228.26` 与卡顿循环中继 `138.121.15.230:9002`；欧美核心新闻与体育改用 720P 单码率官方直连与亚太边缘节点，港澳台剔除 VOD 循环与静止断流并接入 `kylintv`、`php.jdshipin.com:8880` 与 FengShows `.flv` 源。
+- `2026年11月28日 (v2.6.1)`：体育频道持续吞吐实测优化（详见 Q8、Q9 补充）：CCTV-5 / CCTV-5+ / CCTV-16 三台在 `live.m3u` 改由 `104.152.209.49:8181/720p` 线路优先，原 `219.147.245.238` / `120.76.248.139` / `fuxin.yunjifei.top` 线路全部保留为线路 2；`tv.m3u` / `hk_tw.m3u` 的三台由单线补为双线；Now Sports 英超 1台/3台/TV 与 Premier League TV 的 `ifiesta.net` 线路在测试机返回 HTTP 403，线路保留未删，待播放器端复核。
 
 ## 5. GitHub Actions 全天候自动化监控与自动换源
 
@@ -344,6 +345,7 @@ graph LR
 > 2. **港澳台与国内体育清库加固**：
 >    - 彻底清除 `107.150.60.122`、`198.204.228.26`、`138.121.15.230:9002` 并写入 `HIJACK_BLOCKLIST`；
 >    - `CCTV-5+`、`广东卫视`、`深圳卫视` 切换至 `http://120.76.248.139/live/bfgd/...` 高速专线；`CCTV-5` 采用 `219.147.245.238:25480` 与 `104.152.209.49:8181/720p/cctv5.m3u8` 双线；`广东体育` 换用 `http://r.jdshipin.com/LiYdg`；`CCTV-16` 备用线换为 `104.152.209.49:8181/720p/cctv16.m3u8`；
+>    - **v2.6.1（2026-11-28 持续吞吐实测，两轮复测）**：`120.76.248.139` 的 CCTV-5+ 专线在两次持续拉流中均 0 字节超时（播放列表与首切片仍可取，持续拉流中断），`fuxin.yunjifei.top` 的 CCTV-16 持续速率仅 0.27x～0.79x 实时速率，`219.147.245.238` 的 CCTV-5 持续速率 0.63x～1.36x 波动；三台改由 `104.152.209.49:8181/720p`（CCTV-5 2.9x～3.8x、CCTV-5+ 3.65x～4.4x、CCTV-16 3.4x～3.73x 实时速率，两轮复测稳定）优先，原线路全部保留为线路 2。另：以下频道两次持续拉流均低于实时速率，但公开源库（iptv-org）无可验证的同频道替代线路，暂保持原状，待播放器端复核：Sky Sports Main Event（0.77x～0.83x）、T2 Tennis（0.66x～0.74x）、beIN SPORTS XTRA（0.84x～0.88x）、ESPN 8 The Ocho（0.76x～0.91x）、TSN Sports（0.75x～0.86x）、Motorvision TV（0.82x～0.84x）、Formula 1（0.73x～0.88x）、Red Bull TV（0.56x～0.60x）。自动巡检仅做 8 秒握手探活，无法发现持续吞吐不足，此类问题需以持续拉流实测为准。
 >    - `TVB 无线新闻台` 切换为 `https://h5cdn3.kylintv.tv/live/tvbnews_iphone.m3u8`，`TVB 娱乐新闻台` 与 `凤凰卫视资讯台` 切回 `php.jdshipin.com:8880`，`凤凰卫视中文台/香港台` 接入高流畅 `.flv` 直播流（`43.152.224.209/qctv.fengshows.cn/live/...`）；移除静止失效的 `纬来精采台` 及多余重复项，全表精简为 94 条高可用条目（实测 `100.0%` 在线）。
 > 3. **巡检脚本同步加固**：`scripts/check_and_update_streams.py` 新增 `#EXT-X-ENDLIST` / `VOD` 拦截、Master 子播单校验、FLV 直播检测与 `TIMEOUT_SECONDS = 8.0` 抗冷启动调优。
 
@@ -352,10 +354,11 @@ graph LR
 ### Q9: 如何收看英超直播？为什么暂时没有收录台湾“纬来体育”？
 > **英超全面接入（v2.6.0）**：
 > 1. **新增 8 个英超频道（`live.m3u` 共 9 条条目，全表增至 103 条，实测 100.0% 在线）**：
->    - **Sky Sports Premier League（双线 1080P50）**：线路 1 `http://m3u.tvcluboficial.com/free/oct/oct/811.m3u8`，线路 2 `http://stream.bottledesk.net/p/AAxBRQEBc2c/index.m3u8`；
+>    - **Sky Sports Premier League（双线 1080P50）**：线路 1 `http://m3u.tvcluboficial.com/free/oct/oct/811.m3u8`，线路 2 `http://tv.cloudcdn.me:80/live.ts?channelId=286&uid=19260&deviceSn=32DA037ED9210&deviceMac=00:1A:79:F2:0F:96`（v2.6.1 更正：自动巡检已将线路 2 换为 cloudcdn，文档同步更新）；
 >    - **Sky Sports Main Event（1080P50）** & **TNT Sports 1（1080P50）**：接入英国高清直播源；
 >    - **Now Sports 英超1台 / 3台 / TV (Goal Rush 多场连线) / 4K 1（CH 611 4K 50fps）** & **Premier League TV（官方英文 24H）**：覆盖香港 Now 英超多场次同时开球与 4K 转播。
 > 2. **共享门户单域名串行巡检锁**：在 `scripts/check_and_update_streams.py` 中新增 `_get_portal_lock(url)`，对共享 Xtream / Stalker 域名（`ifiesta.net`、`cloudcdn.me`）在并发探测时按域名串行加锁，防止同一时刻多并发握手被服务端踢断而产生误判；同时在客户端播放 Now Sports / TNT / Main Event 等共享节点时建议保持**单设备单路播放**（若需多台设备同时看英超，优先选双线独立的 `Sky Sports Premier League`）。
+> 3. **v2.6.1（2026-11-28 持续吞吐实测）**：Sky Sports Premier League 双线持续速率接近（tvclub 平均 1.43x、cloudcdn 平均 1.51x 实时速率），顺序不变；TNT Sports 1（1.54x）与 Now Sports 4K（1.45x，偶发 302/0 字节，需重连）正常。Now Sports 英超1台 / 3台 / TV 与 Premier League TV 的 `ifiesta.net` 线路在测试机返回 HTTP 403（token 302 跳转后拒绝），四条线路保留未删——403 可能与测试机出口 IP 有关，播放器端若同样失败则暂无可验证替代线路。
 >
 > **关于台湾“纬来体育台（緯來體育）”**：
 > - 纬来体育在台湾属于传统有线电视（第四台）独占频道，未上架中华电信 MOD（`modn`）、LiTV、4gTV 或 Ofiii 等公开 OTT 平台。2026年11月对公开源库进行实测排雷后，所有可连通地址均已确认系假源或失效源（`free.cnlive.club` 静止循环广告、`app.kds666.top` 302 重定向至吉林台占位数、`cqshushu` 显示 Token 失效、`45.192.97.170` 为纯音频广播、`epg.pw` 跳转 `nosignal`、`cdn.qd.je/163189/wlty` 返回 502、`rtmp://f13h.mine.nu` 超时），因此暂不纳入虚假源污染节目单。
