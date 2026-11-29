@@ -81,8 +81,8 @@ HIJACK_BODY_BLOCKLIST = [
     "the content is not available in your area",
 ]
 
-SHARED_PORTAL_DOMAINS = ("ifiesta.net", "cloudcdn.me")
-HOST_LOCKS: dict[str, threading.Lock] = {}
+SHARED_PORTAL_DOMAINS = ("cloudcdn.me", "2k.tstvs.com", "t365.in", "primexclusive.day", "tiger-ott.net")
+HOST_LOCKS: dict[str, threading.RLock] = {}
 HOST_LOCKS_GUARD = threading.Lock()
 
 
@@ -93,7 +93,7 @@ def _get_portal_lock(url: str):
             with HOST_LOCKS_GUARD:
                 lock = HOST_LOCKS.get(domain)
                 if lock is None:
-                    lock = threading.Lock()
+                    lock = threading.RLock()
                     HOST_LOCKS[domain] = lock
                 return lock
     return nullcontext()
@@ -192,6 +192,25 @@ def _check_stream_impl(url: str, timeout: float = TIMEOUT_SECONDS) -> tuple[bool
                             return False, round(latency, 1), "Invalid sub-playlist"
 
                 if "#EXT-X-STREAM-INF" in content_str or "#EXTINF" in content_str or ".ts" in content_str or ".m3u8" in content_str or ".m4s" in content_str:
+                    # Probe the first media segment on single-bitrate media playlists to catch frozen/dead origins
+                    seg_lines = [l.strip() for l in content_str.splitlines() if l.strip() and not l.strip().startswith("#")]
+                    if seg_lines and "#EXT-X-STREAM-INF" not in content_str:
+                        seg_url = urllib.parse.urljoin(final_url, seg_lines[0])
+                        if any(b in seg_url for b in HIJACK_BLOCKLIST):
+                            return False, round(latency, 1), "Blocked (Ad Hijacked / Pirate Relay Detected)"
+                        seg_headers = {"User-Agent": USER_AGENT, "Accept": "*/*"}
+                        if "mov3.co" in url or "mov3.co" in seg_url:
+                            seg_headers["Referer"] = "https://mov3.co/"
+                        try:
+                            with _get_portal_lock(seg_url):
+                                seg_req = urllib.request.Request(seg_url, headers=seg_headers)
+                                with urllib.request.urlopen(seg_req, timeout=timeout) as seg_resp:
+                                    seg_code = seg_resp.getcode()
+                                    seg_bytes = seg_resp.read(1024)
+                                    if seg_code not in (200, 206) or not seg_bytes:
+                                        return False, round(latency, 1), "Media segment unreachable/timeout"
+                        except Exception:
+                            return False, round(latency, 1), "Media segment unreachable/timeout"
                     return True, round(latency, 1), "OK (HLS Verified)"
                 return True, round(latency, 1), "OK (M3U8 Header Present)"
 

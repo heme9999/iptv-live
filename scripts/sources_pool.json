@@ -308,33 +308,63 @@
   "TVB 娱乐新闻台": [
     "http://php.jdshipin.com:8880/TVOD/iptv.php?id=tvbylxw"
   ],
+  "纬来体育": [
+    "http://50.7.233.114:8278/videolandsport/playlist.m3u8"
+  ],
+  "爱尔达体育1台": [
+    "http://50.7.233.114:8278/eltasport_twn/playlist.m3u8"
+  ],
+  "爱尔达体育2台": [
+    "http://50.7.233.114:8278/eltasport2_twn/playlist.m3u8"
+  ],
   "Sky Sports Premier League": [
-    "http://m3u.tvcluboficial.com/free/oct/oct/811.m3u8",
-    "http://stream.bottledesk.net/p/AAxBRQEBc2c/index.m3u8",
-    "http://tv.cloudcdn.me:80/live.ts?channelId=286&uid=19260&deviceSn=32DA037ED9210&deviceMac=00:1A:79:F2:0F:96"
+    "http://50.7.233.114:8278/tiankongepl/playlist.m3u8",
+    "https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/skysportp.m3u8",
+    "http://stream.bottledesk.net/p/AAxBRQEBc2c/index.m3u8"
   ],
   "Sky Sports Main Event": [
-    "http://tv.cloudcdn.me:80/live.ts?channelId=284&uid=10223&deviceMac=00:1A:79:07:07:43&deviceSn=84F4AB37DF6E6",
-    "https://m3usmart4k.gojo45749.workers.dev?id=2963"
+    "https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/skysportm.m3u8",
+    "http://tv.cloudcdn.me:80/live.ts?channelId=284&uid=10223&deviceMac=00:1A:79:07:07:43&deviceSn=84F4AB37DF6E6"
   ],
   "TNT Sports 1": [
-    "http://tv.cloudcdn.me:80/live.ts?channelId=267&uid=19260&deviceSn=32DA037ED9210&deviceMac=00:1A:79:F2:0F:96",
+    "http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/578001.ts",
+    "https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/tntsport1.m3u8",
     "http://tv.cloudcdn.me:80/live.ts?channelId=268&uid=10223&deviceMac=00:1A:79:07:07:43&deviceSn=84F4AB37DF6E6"
   ],
-  "Now Sports 英超1台": [
-    "http://tv-213424.ifiesta.net:80/TV-7926745948196/892281004173/199975"
+  "TNT Sports 2": [
+    "http://50.7.233.114:8278/d9a76a79cc/playlist.m3u8",
+    "https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/tntsport2.m3u8"
   ],
-  "Now Sports 英超3台": [
-    "http://tv-213424.ifiesta.net:80/TV-7926745948196/892281004173/199977"
+  "Hub Premier 1": [
+    "http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/827982.ts",
+    "http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/827981.ts"
   ],
-  "Now Sports 英超TV": [
-    "http://tv-213424.ifiesta.net:80/TV-7926745948196/892281004173/199974"
+  "Astro Premier League": [
+    "http://50.7.233.114:8278/go_assp4/playlist.m3u8",
+    "http://50.7.233.114:8278/go_assp2/playlist.m3u8",
+    "http://t365.in:80/GVJZRE5M/3UHEGKXQ/1159",
+    "http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/854447.ts"
   ],
   "Now Sports 4K": [
-    "http://tv-213424.ifiesta.net:80/TV-7926745948196/892281004173/199971",
     "http://tv.cloudcdn.me:80/live.ts?channelId=132134&uid=10223&deviceMac=00:1A:79:07:07:43&deviceSn=84F4AB37DF6E6"
   ],
-  "Premier League TV": [
-    "http://tv-213424.ifiesta.net:80/TV-7926745948196/892281004173/221297"
+  "LaLiga TV": [
+    "https://primexclusive.day:443/1444576/5450985/252160",
+    "https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/premier.m3u8"
+  ],
+  "beIN SPORTS 3": [
+    "http://50.7.233.114:8278/Astrobein3/playlist.m3u8",
+    "http://t365.in:80/GVJZRE5M/3UHEGKXQ/1489523",
+    "https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/beinau3.m3u8"
+  ],
+  "beIN SPORTS 1": [
+    "http://50.7.233.114:8278/Astrobein1/playlist.m3u8"
+  ],
+  "Premier Sports 2": [
+    "https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/premier2.m3u8",
+    "https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/premier.m3u8"
+  ],
+  "beIN SPORTS Ñ": [
+    "http://m3u.tvcluboficial.com/free/oct/oct/90.m3u8"
   ]
 }

@@ -1,8 +1,8 @@
 # IPTV 直播源搭建与全自动化运维完整手册
 
-> **文档版本**: v2.6.1  
+> **文档版本**: v2.7.0  
 > **维护仓库**: [heme9999/iptv-live](https://github.com/heme9999/iptv-live)  
-> **更新时间**: 2026年11月28日  
+> **更新时间**: 2026年11月29日  
 > **订阅地址**:
 > - **GitHub 原生直链**: `https://raw.githubusercontent.com/heme9999/iptv-live/main/live.m3u`
 > - **jsDelivr 全球 CDN 加速**: `https://cdn.jsdelivr.net/gh/heme9999/iptv-live@main/live.m3u`
@@ -68,11 +68,11 @@ flowchart TD
 
 ## 2. 直播源精选与全分类体系
 
-整个订阅包含 103 条有效直播条目（2026年11月21日 `live.m3u` 实测数，其中双线/多线聚合频道按多条条目统计），全面覆盖体育、日本放送、国际资讯、纪实自然、影视影院、央视、卫视与港澳台华语区：
+整个订阅包含 117 条有效直播条目（2026年11月29日 `live.m3u` 实测数，其中双线/多线聚合频道按多条条目统计），全面覆盖体育、日本放送、国际资讯、纪实自然、影视影院、央视、卫视与港澳台华语区：
 
 | 分类分组 (`group-title`) | 条目数量 | 代表性核心频道 | 特色说明 |
 | :--- | :---: | :--- | :--- |
-| **体育·赛事** | 31 | **Sky Sports Premier League（双线）、Sky Sports Main Event、TNT Sports 1、Now Sports 英超1台/3台/TV/4K、Premier League TV**、CCTV-5（双线）、CCTV-5+（双线）、CCTV-16（双线）、广东体育、Tennis Channel USA、T2 Tennis、TSN Sports、NBC Sports NOW（720P 直连）、ESPN 1/2、beIN SPORTS XTRA、Formula 1、Red Bull TV | 新增完整英超直播矩阵（1080P50 / 4K 50fps）；同时覆盖网球、F1、NBA 与综合体育赛事，国内体育已剔除劫持源 |
+| **体育·赛事** | 42 | **纬来体育 HD、爱尔达体育 1台/2台、Sky Sports Premier League（双线）、Sky Sports Main Event（双线）、TNT Sports 1（双线）、TNT Sports 2、Hub Premier 1、Astro Premier League（双线）、Now Sports 4K、LaLiga TV、beIN SPORTS 3（双线）、beIN SPORTS 1、Premier Sports 2、beIN SPORTS Ñ、ESPN 1/3/4 西语**、CCTV-5（双线）、CCTV-5+（双线）、CCTV-16（双线）、广东体育、Tennis Channel USA、T2 Tennis、TSN Sports、NBC Sports NOW（720P 直连）、ESPN 1/2、beIN SPORTS XTRA、Formula 1、Red Bull TV | 全面升级英超直播矩阵并新增完整**西甲 (La Liga)** 专线及台湾**纬来体育/爱尔达体育**；同时覆盖网球、F1、NBA 与综合体育赛事，国内体育已剔除劫持源 |
 | **日本放送** | 9 | NHK 综合、日本电视台 (NTV)、富士电视台 (Fuji TV)、朝日电视台 (TV Asahi)、TBS 电视台、东京电视台 (TV Tokyo)、NHK World-Japan、WeatherNews Japan、QVC Japan | 完整覆盖**东京旗舰商业六大台**（mov3.co 源需 `Referer: https://mov3.co/`，见 §7 Q4/Q5） |
 | **国际资讯** | 14 | Sky News、LiveNOW from FOX、ABC News Live、NBC News NOW、CBS News 24/7、BBC News、Bloomberg 彭博财经（亚太东京节点）、NHK World-Japan、CNBC、CNA、CGTN、DW、France 24、EuroNews | 美英官方 720P 单码率直连 / 亚太边缘节点，消除高码率卡顿与 SSAI 会话重置循环 |
 | **纪实自然** | 4 | BBC Earth、Love Nature 4K、Nature Escape、CCTV-9 纪录 | 4K/HD 纪录片与治愈系自然频道 |
@@ -80,7 +80,7 @@ flowchart TD
 | **央视核心** | 21 | CCTV-1 综合至 CCTV-17 农业农村（CCTV-5、CCTV-5+、CCTV-16 配双线聚合） | 完整央视高清矩阵，骨干直连低延迟信号 |
 | **核心卫视** | 6 | 湖南卫视、浙江卫视、江苏卫视、东方卫视、北京卫视、广东卫视 | 覆盖头部省级卫视高清综合频道 |
 | **港澳中文** | 12 | TVB 翡翠台、TVB 无线新闻台、TVB 娱乐新闻台、HOY TV 77、RTHK 31/32、凤凰卫视中文台/资讯台/香港台、澳视澳门、澳门卫视、深圳卫视 | 清除了 VOD 循环源与静止断流源，凤凰中文/香港采用高清低延迟 FLV 直连 |
-| **台湾主流** | 3 | TVBS 综合台、民视新闻台、台视新闻台 | 保留稳定在线的台湾综合与新闻频道 |
+| **台湾主流** | 6 | TVBS 综合台、民视新闻台、台视新闻台、**纬来体育 HD、爱尔达体育 1台 HD、爱尔达体育 2台 HD** | 保留稳定在线的台湾综合与新闻频道，并新增纯正 HLS 1080P 台湾体育主力台 |
 
 ---
 
@@ -192,9 +192,9 @@ graph LR
   彻底杜绝因定时任务与手动操作重叠导致的 Git 非快进冲突（`non-fast-forward` 报错）。
 
 ### 5.2 核心检测脚本 `check_and_update_streams.py`
-1. **多线程并发探活 (`ThreadPoolExecutor`)**:
-   - 对 100+ 频道并发发起 HTTP HEAD / GET 请求（限定读取前 64KB 握手包）。
-   - 验证 HLS `#EXTM3U` 格式头、TS 切片是否存在，区分 200 OK 真实流与伪装报错 HTML。
+1. **多线程并发探活 (`ThreadPoolExecutor`) 与切片深度校验**:
+   - 对 110+ 频道并发发起 HTTP GET 请求（限定读取前 64KB 握手包），并使用 `threading.RLock()` 对共享门户域名（`cloudcdn.me`、`2k.tstvs.com`、`t365.in`、`primexclusive.day`、`tiger-ott.net`）按域名串行加锁防并发踢断。
+   - 验证 HLS `#EXTM3U` 格式头、拦截 `#EXT-X-ENDLIST` / `VOD` 假直播与劫持关键字，并对单码率媒体播单额外抽取首个媒体切片探测 `1024B` 连通性，彻底识破“播单返回 200 但切片已死或序号冻结”的假在线源。
 2. **提交前批量暂存与防冲突**：工作流在提交前统一 `git add live.m3u tv.m3u hk_tw.m3u HEALTH_REPORT.md`，再执行 `git pull --rebase origin main || true`，避免“脚本改了 tv/hk_tw 但工作流只暂存 live.m3u”导致的未暂存冲突（`cannot pull with rebase: You have unstaged changes`）。
 3. **智能备用源容灾切换**:
    - 当主线路超时、出现 HTTP 403/404/503 或返回非视频流时，自动从 `sources_pool.json` 候选队列中逐一探测可用节点。
@@ -361,4 +361,26 @@ graph LR
 > 3. **v2.6.1（2026-11-28 持续吞吐实测）**：Sky Sports Premier League 双线持续速率接近（tvclub 平均 1.43x、cloudcdn 平均 1.51x 实时速率），顺序不变；TNT Sports 1（1.54x）与 Now Sports 4K（1.45x，偶发 302/0 字节，需重连）正常。Now Sports 英超1台 / 3台 / TV 与 Premier League TV 的 `ifiesta.net` 线路在测试机返回 HTTP 403（token 302 跳转后拒绝），四条线路保留未删——403 可能与测试机出口 IP 有关，播放器端若同样失败则暂无可验证替代线路。
 >
 > **关于台湾“纬来体育台（緯來體育）”**：
-> - 纬来体育在台湾属于传统有线电视（第四台）独占频道，未上架中华电信 MOD（`modn`）、LiTV、4gTV 或 Ofiii 等公开 OTT 平台。2026年11月对公开源库进行实测排雷后，所有可连通地址均已确认系假源或失效源（`free.cnlive.club` 静止循环广告、`app.kds666.top` 302 重定向至吉林台占位数、`cqshushu` 显示 Token 失效、`45.192.97.170` 为纯音频广播、`epg.pw` 跳转 `nosignal`、`cdn.qd.je/163189/wlty` 返回 502、`rtmp://f13h.mine.nu` 超时），因此暂不纳入虚假源污染节目单。
+> - 纬来体育在台湾属于传统有线电视（第四台）独占频道，未上架中华电信 MOD（`modn`）、LiTV、4gTV 或 Ofiii 等公开 OTT 平台。2026年11月21日初版排雷时公开库均为假源或失效源（`free.cnlive.club`、`app.kds666.top`、`cqshushu`、`epg.pw`、`cdn.qd.je` 等），故暂未收录。
+> - **v2.7.0（2026-11-29 更新）**：已实测捕获并逐帧验证可用的纯正 HLS 1080P 源 `http://50.7.233.114:8278/videolandsport/playlist.m3u8`（`緯來體育 HD LIVE`），同时一并收录 **爱尔达体育 1台 / 2台**（台湾官方国英双语英超转播），已同步加入 `体育·赛事` 与 `台湾主流` 分组。
+
+---
+
+### Q10: 为什么此前部分英超体育台超时或报 403？如何收看英超与西甲（La Liga）直播？（v2.7.0 全面换新）
+> **问题根因**：
+> 1. 原 `Now Sports 英超1台/3台/TV` 与 `Premier League TV` 使用的 `tv-213424.ifiesta.net` 节点已全面失效并返回 `HTTP 403 Forbidden`。
+> 2. 原 `Sky Sports Premier League` 线路 1（`tvcluboficial.com/.../811.m3u8`）播单虽仍返回 HTTP 200 `#EXTM3U`，但切片序号完全冻结（`78714->78714`）且 `.ts` 切片拉流超时（>20s），欺骗了旧版仅检查播单头的巡检脚本。
+> 3. 原 `cloudcdn.me` `uid=19260` 账号（`Sky Sports PL` 线路 2、`TNT Sports 1`）连接超时或严重拥塞（>10s）。
+>
+> **v2.7.0 全面升级方案**：
+> 1. **英超 (Premier League) 全新直播矩阵**（全部经真实视频流速率 + 画面台标逐帧核验）：
+>    - **爱尔达体育 1台 / 2台**：台湾官方正版国语/英语双语英超主力台（1080P 纯 HLS：`50.7.233.114:8278/eltasport_twn/` & `eltasport2_twn/`）；
+>    - **Sky Sports Premier League（双线 50fps）**：线路 1 `50.7.233.114:8278/tiankongepl/playlist.m3u8`、线路 2 `jrpahe-del/M3U8/skysportp.m3u8`（池内另备 `bottledesk.net`）；
+>    - **Sky Sports Main Event（双线 HD）**：线路 1 `jrpahe-del/M3U8/skysportm.m3u8`、线路 2 `cloudcdn channelId=284`；
+>    - **TNT Sports 1（双线 50fps） & TNT Sports 2**：`2k.tstvs.com/.../578001.ts` + `jrpahe-del/M3U8/tntsport1.m3u8` + `50.7.233.114:8278/d9a76a79cc/playlist.m3u8`；
+>    - **Hub Premier 1（新加坡官方英超 50fps）** & **Astro Premier League（马来官方英超双线 HD）** + **Now Sports 4K**。
+> 2. **西甲 (La Liga) 专属直播矩阵**：
+>    - **LaLiga TV（西甲官方 24H 纯正英语专台）**：`https://primexclusive.day:443/1444576/5450985/252160`（附 `#EXTVLCOPT:http-user-agent=Mozilla/5.0 ...` 兼容播放器全局 Referer）；
+>    - **beIN SPORTS 3（双线 亚洲西甲官方英语主台）** & **beIN SPORTS 1（50fps）**：`50.7.233.114:8278/Astrobein3/`、`t365.in/.../1489523`、`50.7.233.114:8278/Astrobein1/`；
+>    - **Premier Sports 2（英国西甲/杯赛英语 HD）** & **beIN SPORTS Ñ（美国西语西甲专台）**；既有 **ESPN 1 / 3 / 4 西语（1080P）** 亦同步转播西甲与欧冠。
+> 3. **巡检脚本深度探活升级**：`scripts/check_and_update_streams.py` 现对单码率 HLS 媒体播单自动探测首个媒体切片（`1024B`），并将共享门户锁升级为 `threading.RLock()`，覆盖 `cloudcdn.me`、`2k.tstvs.com`、`t365.in`、`primexclusive.day`、`tiger-ott.net`。

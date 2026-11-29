@@ -33,22 +33,37 @@ https://stream.ads.ottera.tv/playlist.m3u8?network_id=535
 https://amg12058-c15studio-amg12058c1-lg-us-5787.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="Red Bull TV (红牛极限运动 1080P/Akamai)" tvg-name="Red Bull TV" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Red Bull TV (红牛极限运动 1080P/Akamai)
 https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8
-#EXTINF:-1 tvg-id="Sky Sports Premier League (英国天空体育英超专台 1080P50)" tvg-name="Sky Sports Premier League" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Sky_Sports_logo_2020.svg/800px-Sky_Sports_logo_2020.svg.png" group-title="体育·赛事",Sky Sports Premier League (英国天空体育英超专台 1080P50)
-http://m3u.tvcluboficial.com/free/oct/oct/811.m3u8
-#EXTINF:-1 tvg-id="Sky Sports Main Event (英国天空体育主赛事台 1080P50)" tvg-name="Sky Sports Main Event" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Sky_Sports_logo_2020.svg/800px-Sky_Sports_logo_2020.svg.png" group-title="体育·赛事",Sky Sports Main Event (英国天空体育主赛事台 1080P50)
-http://tv.cloudcdn.me:80/live.ts?channelId=284&uid=10223&deviceMac=00:1A:79:07:07:43&deviceSn=84F4AB37DF6E6
-#EXTINF:-1 tvg-id="TNT Sports 1 (英国 TNT 英超/欧冠 1080P50)" tvg-name="TNT Sports 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TNT_Sports_2023_logo.svg/800px-TNT_Sports_2023_logo.svg.png" group-title="体育·赛事",TNT Sports 1 (英国 TNT 英超/欧冠 1080P50)
-http://tv.cloudcdn.me:80/live.ts?channelId=267&uid=19260&deviceSn=32DA037ED9210&deviceMac=00:1A:79:F2:0F:96
-#EXTINF:-1 tvg-id="Now Sports Premier League 1 (香港 Now 英超1台 1080P50)" tvg-name="Now Sports 英超1台" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Now Sports Premier League 1 (香港 Now 英超1台 1080P50)
-http://tv-213424.ifiesta.net:80/TV-7926745948196/892281004173/199975
-#EXTINF:-1 tvg-id="Now Sports Premier League 3 (香港 Now 英超3台 1080P50)" tvg-name="Now Sports 英超3台" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Now Sports Premier League 3 (香港 Now 英超3台 1080P50)
-http://tv-213424.ifiesta.net:80/TV-7926745948196/892281004173/199977
-#EXTINF:-1 tvg-id="Now Sports Premier League TV (英超 Goal Rush 多场连线 1080P50)" tvg-name="Now Sports 英超TV" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Now Sports Premier League TV (英超 Goal Rush 多场连线 1080P50)
-http://tv-213424.ifiesta.net:80/TV-7926745948196/892281004173/199974
+#EXTINF:-1 tvg-id="纬来体育 HD (台湾官方国语 1080P)" tvg-name="纬来体育" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",纬来体育 HD (台湾官方国语 1080P)
+http://50.7.233.114:8278/videolandsport/playlist.m3u8
+#EXTINF:-1 tvg-id="爱尔达体育 1台 (台湾官方英超双语 1080P)" tvg-name="爱尔达体育1台" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",爱尔达体育 1台 (台湾官方英超双语 1080P)
+http://50.7.233.114:8278/eltasport_twn/playlist.m3u8
+#EXTINF:-1 tvg-id="爱尔达体育 2台 (台湾官方英超/综合)" tvg-name="爱尔达体育2台" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",爱尔达体育 2台 (台湾官方英超/综合)
+http://50.7.233.114:8278/eltasport2_twn/playlist.m3u8
+#EXTINF:-1 tvg-id="Sky Sports Premier League (英国天空体育英超专台 50fps)" tvg-name="Sky Sports Premier League" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Sky_Sports_logo_2020.svg/800px-Sky_Sports_logo_2020.svg.png" group-title="体育·赛事",Sky Sports Premier League (英国天空体育英超专台 50fps)
+http://50.7.233.114:8278/tiankongepl/playlist.m3u8
+#EXTINF:-1 tvg-id="Sky Sports Main Event (英国天空体育主赛事台 HD)" tvg-name="Sky Sports Main Event" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Sky_Sports_logo_2020.svg/800px-Sky_Sports_logo_2020.svg.png" group-title="体育·赛事",Sky Sports Main Event (英国天空体育主赛事台 HD)
+https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/skysportm.m3u8
+#EXTINF:-1 tvg-id="TNT Sports 1 (英国 TNT 英超/欧冠 50fps)" tvg-name="TNT Sports 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TNT_Sports_2023_logo.svg/800px-TNT_Sports_2023_logo.svg.png" group-title="体育·赛事",TNT Sports 1 (英国 TNT 英超/欧冠 50fps)
+http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/578001.ts
+#EXTINF:-1 tvg-id="TNT Sports 2 (英国 TNT 英超/欧战 HD)" tvg-name="TNT Sports 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TNT_Sports_2023_logo.svg/800px-TNT_Sports_2023_logo.svg.png" group-title="体育·赛事",TNT Sports 2 (英国 TNT 英超/欧战 HD)
+http://50.7.233.114:8278/d9a76a79cc/playlist.m3u8
+#EXTINF:-1 tvg-id="Hub Premier 1 (新加坡官方英超专台 50fps)" tvg-name="Hub Premier 1" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Hub Premier 1 (新加坡官方英超专台 50fps)
+http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/827982.ts
+#EXTINF:-1 tvg-id="Astro Premier League (马来官方英超专台 HD)" tvg-name="Astro Premier League" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Astro Premier League (马来官方英超专台 HD)
+http://50.7.233.114:8278/go_assp4/playlist.m3u8
 #EXTINF:-1 tvg-id="Now Sports 4K 1 (香港 Now 611 英超 4K UHD 50fps)" tvg-name="Now Sports 4K" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Now Sports 4K 1 (香港 Now 611 英超 4K UHD 50fps)
 http://tv.cloudcdn.me:80/live.ts?channelId=132134&uid=10223&deviceMac=00:1A:79:07:07:43&deviceSn=84F4AB37DF6E6
-#EXTINF:-1 tvg-id="Premier League TV (英超官方 24H 赛事频道 1080P)" tvg-name="Premier League TV" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Premier League TV (英超官方 24H 赛事频道 1080P)
-http://tv-213424.ifiesta.net:80/TV-7926745948196/892281004173/221297
+#EXTINF:-1 tvg-id="LaLiga TV (西甲官方 24H 英语专台 HD)" tvg-name="LaLiga TV" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",LaLiga TV (西甲官方 24H 英语专台 HD)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
+https://primexclusive.day:443/1444576/5450985/252160
+#EXTINF:-1 tvg-id="beIN SPORTS 3 (西甲官方英语主台 HD)" tvg-name="beIN SPORTS 3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Bein_sports_logo.svg/800px-Bein_sports_logo.svg.png" group-title="体育·赛事",beIN SPORTS 3 (西甲官方英语主台 HD)
+http://50.7.233.114:8278/Astrobein3/playlist.m3u8
+#EXTINF:-1 tvg-id="beIN SPORTS 1 (西甲/欧冠/法甲英语 50fps)" tvg-name="beIN SPORTS 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Bein_sports_logo.svg/800px-Bein_sports_logo.svg.png" group-title="体育·赛事",beIN SPORTS 1 (西甲/欧冠/法甲英语 50fps)
+http://50.7.233.114:8278/Astrobein1/playlist.m3u8
+#EXTINF:-1 tvg-id="Premier Sports 2 (英国西甲/杯赛英语 HD)" tvg-name="Premier Sports 2" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Premier Sports 2 (英国西甲/杯赛英语 HD)
+https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/premier2.m3u8
+#EXTINF:-1 tvg-id="beIN SPORTS Ñ (美国西语西甲专台)" tvg-name="beIN SPORTS Ñ" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Bein_sports_logo.svg/800px-Bein_sports_logo.svg.png" group-title="体育·赛事",beIN SPORTS Ñ (美国西语西甲专台)
+http://m3u.tvcluboficial.com/free/oct/oct/90.m3u8
 #EXTINF:-1 tvg-id="CCTV-5 体育 (超清)" tvg-name="CCTV-5 体育" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-5.png" group-title="体育·赛事",CCTV-5 体育 (超清)
 http://219.147.245.238:25480/newlive/live/hls/5/live.m3u8
 #EXTINF:-1 tvg-id="CCTV-5 体育 (超清)" tvg-name="CCTV-5 体育" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-5.png" group-title="体育·赛事",CCTV-5 体育 (超清)
@@ -235,3 +250,9 @@ http://38.64.72.148/hls/modn/list/4005/playlist.m3u8
 http://38.64.72.148/hls/modn/list/4012/playlist.m3u8
 #EXTINF:-1 tvg-id="台视新闻台" tvg-name="台视新闻台" tvg-logo="https://raw.githubusercontent.com/fanmingming/live/main/tv/logo/ttvnews.png" group-title="台湾主流",台视新闻台 HD
 http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8
+#EXTINF:-1 tvg-id="纬来体育 HD (台湾官方国语 1080P)" tvg-name="纬来体育" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="台湾主流",纬来体育 HD (台湾官方国语 1080P)
+http://50.7.233.114:8278/videolandsport/playlist.m3u8
+#EXTINF:-1 tvg-id="爱尔达体育 1台 (台湾官方英超双语 1080P)" tvg-name="爱尔达体育1台" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="台湾主流",爱尔达体育 1台 HD (台湾官方英超双语 1080P)
+http://50.7.233.114:8278/eltasport_twn/playlist.m3u8
+#EXTINF:-1 tvg-id="爱尔达体育 2台 (台湾官方英超/综合)" tvg-name="爱尔达体育2台" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="台湾主流",爱尔达体育 2台 HD (台湾官方英超/综合)
+http://50.7.233.114:8278/eltasport2_twn/playlist.m3u8
