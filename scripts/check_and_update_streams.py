@@ -35,7 +35,7 @@ POOL_JSON_PATH = os.path.join(BASE_DIR, "scripts", "sources_pool.json")
 REPORT_MD_PATH = os.path.join(BASE_DIR, "HEALTH_REPORT.md")
 
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 APTV/1.3.0"
-TIMEOUT_SECONDS = 8.0
+TIMEOUT_SECONDS = 12.0
 MAX_WORKERS = 12
 
 
@@ -46,7 +46,10 @@ HIJACK_BLOCKLIST = [
     "107.150.35.234",
     "69.197.181.106",
     "204.12.234.154",
+    "204.12.221.218",
     "138.121.15.230:9002",
+    "219.147.245.238:25480",
+    "catvod.com",
     "dsdqpub",
     "dsdqbv",
     "207.56.13.146",
@@ -81,7 +84,16 @@ HIJACK_BODY_BLOCKLIST = [
     "the content is not available in your area",
 ]
 
-SHARED_PORTAL_DOMAINS = ("cloudcdn.me", "2k.tstvs.com", "t365.in", "primexclusive.day", "tiger-ott.net")
+SHARED_PORTAL_DOMAINS = (
+    "cloudcdn.me",
+    "2k.tstvs.com",
+    "t365.in",
+    "primexclusive.day",
+    "tiger-ott.net",
+    "xsmt.ccwu.cc",
+    "45.38.60.54",
+    "hami.gxdx.org",
+)
 HOST_LOCKS: dict[str, threading.RLock] = {}
 HOST_LOCKS_GUARD = threading.Lock()
 

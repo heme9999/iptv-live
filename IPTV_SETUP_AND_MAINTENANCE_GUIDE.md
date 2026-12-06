@@ -1,8 +1,8 @@
 # IPTV 直播源搭建与全自动化运维完整手册
 
-> **文档版本**: v2.7.0  
+> **文档版本**: v2.8.0  
 > **维护仓库**: [heme9999/iptv-live](https://github.com/heme9999/iptv-live)  
-> **更新时间**: 2026年11月29日  
+> **更新时间**: 2026年12月6日  
 > **订阅地址**:
 > - **GitHub 原生直链**: `https://raw.githubusercontent.com/heme9999/iptv-live/main/live.m3u`
 > - **jsDelivr 全球 CDN 加速**: `https://cdn.jsdelivr.net/gh/heme9999/iptv-live@main/live.m3u`
@@ -68,7 +68,7 @@ flowchart TD
 
 ## 2. 直播源精选与全分类体系
 
-整个订阅包含 117 条有效直播条目（2026年11月29日 `live.m3u` 实测数，其中双线/多线聚合频道按多条条目统计），全面覆盖体育、日本放送、国际资讯、纪实自然、影视影院、央视、卫视与港澳台华语区：
+整个订阅包含 117 条有效直播条目（2026年12月6日 `live.m3u` 实测数，其中双线/多线聚合频道按多条条目统计），全面覆盖体育、日本放送、国际资讯、纪实自然、影视影院、央视、卫视与港澳台华语区：
 
 | 分类分组 (`group-title`) | 条目数量 | 代表性核心频道 | 特色说明 |
 | :--- | :---: | :--- | :--- |
@@ -80,7 +80,7 @@ flowchart TD
 | **央视核心** | 21 | CCTV-1 综合至 CCTV-17 农业农村（CCTV-5、CCTV-5+、CCTV-16 配双线聚合） | 完整央视高清矩阵，骨干直连低延迟信号 |
 | **核心卫视** | 6 | 湖南卫视、浙江卫视、江苏卫视、东方卫视、北京卫视、广东卫视 | 覆盖头部省级卫视高清综合频道 |
 | **港澳中文** | 12 | TVB 翡翠台、TVB 无线新闻台、TVB 娱乐新闻台、HOY TV 77、RTHK 31/32、凤凰卫视中文台/资讯台/香港台、澳视澳门、澳门卫视、深圳卫视 | 清除了 VOD 循环源与静止断流源，凤凰中文/香港采用高清低延迟 FLV 直连 |
-| **台湾主流** | 6 | TVBS 综合台、民视新闻台、台视新闻台、**纬来体育 HD、爱尔达体育 1台 HD、爱尔达体育 2台 HD** | 保留稳定在线的台湾综合与新闻频道，并新增纯正 HLS 1080P 台湾体育主力台 |
+| **台湾主流** | 6 | TVBS 综合台、民视新闻台、台视新闻台、**纬来体育 HD、爱尔达体育 1台 HD、爱尔达体育 2台 HD** | 保留稳定在线的台湾综合与新闻频道，纬来体育切换至 `xsmt.ccwu.cc` 高清 HLS，爱尔达体育 1/2 台升级至中华电信 Hami 代理双语源（绕过台湾 IP 地域限制） |
 
 ---
 
@@ -384,3 +384,26 @@ graph LR
 >    - **beIN SPORTS 3（双线 亚洲西甲官方英语主台）** & **beIN SPORTS 1（50fps）**：`50.7.233.114:8278/Astrobein3/`、`t365.in/.../1489523`、`50.7.233.114:8278/Astrobein1/`；
 >    - **Premier Sports 2（英国西甲/杯赛英语 HD）** & **beIN SPORTS Ñ（美国西语西甲专台）**；既有 **ESPN 1 / 3 / 4 西语（1080P）** 亦同步转播西甲与欧冠。
 > 3. **巡检脚本深度探活升级**：`scripts/check_and_update_streams.py` 现对单码率 HLS 媒体播单自动探测首个媒体切片（`1024B`），并将共享门户锁升级为 `threading.RLock()`，覆盖 `cloudcdn.me`、`2k.tstvs.com`、`t365.in`、`primexclusive.day`、`tiger-ott.net`。
+
+---
+
+### Q11: 为什么纬来体育、爱尔达体育、广东体育等部分体育台突然无法播放？（v2.8.0 全量修复，零删台）
+> **问题根因**：
+> 1. 原 `50.7.233.114:8278` 中继服务器全面失效（返回 `401 Unauthorized` / 连接超时），导致其承载的 **纬来体育、爱尔达体育 1台/2台、Sky Sports Premier League 线路 1、TNT Sports 2、Astro Premier League 双线、beIN SPORTS 1/3** 共 8 个频道中断。
+> 2. **广东体育** 原源 `r.jdshipin.com/LiYdg` 失效；**LaLiga TV** 原源 `primexclusive.day` 与 **beIN SPORTS 3** 备线 `t365.in` 均返回 `401/4XX`；**CCTV-5 / CCTV-5+** 线路 2（`219.147.245.238:25480`）切片序号彻底冻结并超时。
+> 3. 排雷期间发现并拦截了两个伪装高危源：`catvod.com` 投放静态招租广告图，`204.12.221.218` 劫持广东体育插播“400-689-3979 脑中风”假药广告。
+>
+> **v2.8.0 全量修复方案（严格保留全部 117 条频道，零删台；全部新源经 FFmpeg 解码 + 画面台标逐帧核验 + 兼容全局 `Referer: https://mov3.co/`）**：
+> 1. **台湾体育主力台**：
+>    - **纬来体育 HD**（`体育·赛事` & `台湾主流`）：切换至 `http://xsmt.ccwu.cc/xsmt/smt.php?id=2051`（实测 1080P `緯來體育 HD LIVE`）；
+>    - **爱尔达体育 1台 / 2台**（`体育·赛事` & `台湾主流`）：切换至中华电信 Hami Video 代理双语通道 `http://hami.gxdx.org/hami/1742.m3u8?key=e3HEEaNDvK7fpC81ISTwd9cA78iwLYp` 与 `1743.m3u8?...`（实测国/英双音轨、绕过台湾 IP 451 地域封锁）。
+> 2. **国内体育与央五双线**：
+>    - **广东体育**：主线换为 `http://120.198.84.146:9901/tsfile/live/1015_1.m3u8`，源池备线配置 `http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gdty`（实测均为 1080P 真直播）；
+>    - **CCTV-5 / CCTV-5+**：剔除冻结源 `219.147.245.238:25480`，CCTV-5 改由 `104.152.209.49:8181/720p/cctv5.m3u8` + `222.223.41.27:8888/hls/5/index.m3u8`（0.5s 秒开）双线承载，CCTV-5+ 统一走 `104.152.209.49:8181/720p/cctv5p.m3u8`。
+> 3. **英超与西甲全矩阵修复**：
+>    - **Sky Sports Premier League**：线路 1 `jrpahe-del/M3U8/skysportp.m3u8` + 线路 2 `http://stream.bottledesk.net/p/AAxBRQEBc2c/index.m3u8`；
+>    - **TNT Sports 2**：主线 `2k.tstvs.com/.../577966.ts`（备线 `jrpahe-del/M3U8/tntsport2.m3u8`）；
+>    - **Astro Premier League**：线路 1 `2k.tstvs.com/.../854447.ts` + 线路 2 `jrpahe-del/M3U8/astro1.m3u8`；
+>    - **LaLiga TV**：主线 `2k.tstvs.com/.../577961.ts`（1080P M+ LaLiga 直播）；
+>    - **beIN SPORTS 3 / 1**：主线 `2k.tstvs.com/.../828070.ts` & `828072.ts`，备线 `jrpahe-del/M3U8/beinau3.m3u8` & `beinau1.m3u8`。
+> 4. **巡检与防劫持加固**：在 `scripts/check_and_update_streams.py` 中拉黑 `catvod.com`、`204.12.221.218` 与 `219.147.245.238:25480`，将 `xsmt.ccwu.cc`、`45.38.60.54`、`hami.gxdx.org` 加入共享域名串行锁，并将 `TIMEOUT_SECONDS` 提升至 `12.0` 秒以兼容代理中继握手。
