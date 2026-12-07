@@ -1,8 +1,8 @@
 # IPTV 直播源搭建与全自动化运维完整手册
 
-> **文档版本**: v2.8.0  
+> **文档版本**: v2.9.0  
 > **维护仓库**: [heme9999/iptv-live](https://github.com/heme9999/iptv-live)  
-> **更新时间**: 2026年12月6日  
+> **更新时间**: 2026年12月7日  
 > **订阅地址**:
 > - **GitHub 原生直链**: `https://raw.githubusercontent.com/heme9999/iptv-live/main/live.m3u`
 > - **jsDelivr 全球 CDN 加速**: `https://cdn.jsdelivr.net/gh/heme9999/iptv-live@main/live.m3u`
@@ -68,7 +68,7 @@ flowchart TD
 
 ## 2. 直播源精选与全分类体系
 
-整个订阅包含 117 条有效直播条目（2026年12月6日 `live.m3u` 实测数，其中双线/多线聚合频道按多条条目统计），全面覆盖体育、日本放送、国际资讯、纪实自然、影视影院、央视、卫视与港澳台华语区：
+整个订阅包含 117 条有效直播条目（2026年12月7日 `live.m3u` 实测数，其中双线/多线聚合频道按多条条目统计），全面覆盖体育、日本放送、国际资讯、纪实自然、影视影院、央视、卫视与港澳台华语区：
 
 | 分类分组 (`group-title`) | 条目数量 | 代表性核心频道 | 特色说明 |
 | :--- | :---: | :--- | :--- |
@@ -80,7 +80,7 @@ flowchart TD
 | **央视核心** | 21 | CCTV-1 综合至 CCTV-17 农业农村（CCTV-5、CCTV-5+、CCTV-16 配双线聚合） | 完整央视高清矩阵，骨干直连低延迟信号 |
 | **核心卫视** | 6 | 湖南卫视、浙江卫视、江苏卫视、东方卫视、北京卫视、广东卫视 | 覆盖头部省级卫视高清综合频道 |
 | **港澳中文** | 12 | TVB 翡翠台、TVB 无线新闻台、TVB 娱乐新闻台、HOY TV 77、RTHK 31/32、凤凰卫视中文台/资讯台/香港台、澳视澳门、澳门卫视、深圳卫视 | 清除了 VOD 循环源与静止断流源，凤凰中文/香港采用高清低延迟 FLV 直连 |
-| **台湾主流** | 6 | TVBS 综合台、民视新闻台、台视新闻台、**纬来体育 HD、爱尔达体育 1台 HD、爱尔达体育 2台 HD** | 保留稳定在线的台湾综合与新闻频道，纬来体育切换至 `xsmt.ccwu.cc` 高清 HLS，爱尔达体育 1/2 台升级至中华电信 Hami 代理双语源（绕过台湾 IP 地域限制） |
+| **台湾主流** | 6 | TVBS 综合台、民视新闻台、台视新闻台、**纬来体育 HD、爱尔达体育 1台 HD、爱尔达体育 2台 HD** | 保留稳定在线的台湾综合与新闻频道，纬来体育升级至字节跳动国内 CDN（`hlsz.yjjcfw.com` 1.0 秒秒开），爱尔达体育 1/2 台保留中华电信 Hami 代理双语通道 |
 
 ---
 
@@ -407,3 +407,25 @@ graph LR
 >    - **LaLiga TV**：主线 `2k.tstvs.com/.../577961.ts`（1080P M+ LaLiga 直播）；
 >    - **beIN SPORTS 3 / 1**：主线 `2k.tstvs.com/.../828070.ts` & `828072.ts`，备线 `jrpahe-del/M3U8/beinau3.m3u8` & `beinau1.m3u8`。
 > 4. **巡检与防劫持加固**：在 `scripts/check_and_update_streams.py` 中拉黑 `catvod.com`、`204.12.221.218` 与 `219.147.245.238:25480`，将 `xsmt.ccwu.cc`、`45.38.60.54`、`hami.gxdx.org` 加入共享域名串行锁，并将 `TIMEOUT_SECONDS` 提升至 `12.0` 秒以兼容代理中继握手。
+
+---
+
+### Q12: 2026年12月7日全量高速换源与实测优化说明（v2.9.0，零删台）
+> **问题根因（6 秒持续解码全量实测定位）**：
+> 1. **纬来体育**原 `xsmt.ccwu.cc` 节点次日即返回 `HTTP 403 Forbidden`；**澳视澳门**原 `php.jdshipin.com:8880` 退化为 VOD 循环并超时。
+> 2. **Tennis Channel USA**（`23.237.104.106`）、**CCTV-5 线路 2**（`183.129.255.66`）与 **CCTV-16 线路 1**（`fuxin.yunjifei.top`）连续拉流超 18 秒超时。
+> 3. **T2 Tennis、TSN Sports、ESPN 8 The Ocho、beIN SPORTS XTRA、Formula 1、Red Bull TV** 等官方海外体育台因 Master 播单默认切入 5–7.6 Mbps 高码率档位，在跨洋链路下频繁超时缓冲；**Sky Sports PL/Main Event、TNT 1、Premier Sports 2、Astro PL** 的部分线路亦存在 12–16 秒慢开现象。
+>
+> **v2.9.0 全量高速换源（保留全部 117 条零删台；全部经 6 秒持续解码 + 画面台标逐帧核验）**：
+> 1. **纬来体育 HD（秒开级跃升）**：切换至 `https://hlsz.yjjcfw.com/live/vl.m3u8?expire=1786948372&sign=2e4a56b89fe644db147552011f972714`（字节跳动国内 `Bytedance NSS` CDN，2 秒低延迟实时分片，实测 **1.0 秒秒开**，兼容 `Referer: https://mov3.co/`）。
+> 2. **澳视澳门（真直播恢复）**：切换至广东电信高清专线 `http://218.13.139.26:9901/tsfile/live/1081_1.m3u8?key=txiptv&playlive=1&authid=0`（实测 **4.0 秒流畅**，画面实时时钟核验无误）。
+> 3. **网球与欧美综合体育全线提速（18s 超时 → 6–9s 流畅）**：
+>    - **Tennis Channel USA**：换为 `http://138.59.177.78:9999/play/a0gl/index.m3u8`（9.7s 1080P 真直播）；
+>    - **TSN Sports**：升级为真直播 `jrpahe-del/M3U8/tsn1.m3u8`（8.1s，替换 17.9s 慢源）；
+>    - **T2 Tennis / ESPN 8 / beIN XTRA / Formula 1 / Red Bull TV**：全部锁定官方 720P/480P 静态单码率直连分片（`playlist720p` / `ESPNTheOcho_1` / `playlistR720P` / `playlist480p` / `master_1660`，实测 6.4s–9.0s）。
+> 4. **英超、西甲与央五矩阵择优重排**：
+>    - **Sky Sports PL**：更快线 `bottledesk.net`（7.3s）升至线路 1；**Sky Sports Main Event**：`cloudcdn.me`（4.2s）+ `2k.tstvs.com/.../577978.ts`（4.2s）双高速线；**TNT Sports 1**：`cloudcdn.me`（5.3s）升至线路 1；
+>    - **Astro Premier League**：线路 2 升级为 `2k.tstvs.com/.../828100.ts`（4K `Astro Sports UHD` 6.1s）；**Premier Sports 2**：换为 `2k.tstvs.com/.../577959.ts`（4.1s，替换 16.1s 慢线）；**beIN SPORTS 1** 源池增补 `828090.ts`（4.4s）；
+>    - **广东体育**：源池增补 `173.208.212.130:8181/720p/gdty.m3u8`（4.5s）；**CCTV-5** 线路 2 恢复 `222.223.41.27:8888/hls/5/index.m3u8`（并增补 `118.122.144.115:8888`）；**CCTV-16** 剔除死源 `fuxin.yunjifei.top`，改由 `104.152.209.49:8181`（5.1s）+ `173.208.212.130:8181`（9.0s）双线承载。
+> 5. **巡检与反劫持升级**：`scripts/check_and_update_streams.py` 新增 `epg.pw`（假无信号扫码图）与 `mursor.ottiptv.cc`（TG 测试图）黑名单，为 `2k.tstvs.com` 增加 `0.5s` 串行冷却防 4XX 碰撞，并新增 `_check_stream_via_curl` 兜底探活（解决字节跳动 CDN 拦截 Python `urllib` TLS 指纹导致的误报 403）。
+> 6. **透明说明（爱尔达体育 1/2 台与澳门卫视）**：经扫描 160+ 份 2026 年 12 月活跃公开库，全网免费中继中仅 `hami.gxdx.org` 代理节点可免台湾 IP 播放真正的爱尔达体育 1/2 台（约 2.3–2.8 Mbps，起播需 5–10 秒缓冲），故继续保留原通道并建议看英超优先选择上方 4–7 秒秒开的多路专台；澳门卫视官方 CDN 当前跨境超时且公开池无真直播替代，频道保留未删并在源池预埋官方直连以便恢复后自动切回。

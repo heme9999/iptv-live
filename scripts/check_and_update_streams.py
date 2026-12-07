@@ -17,6 +17,7 @@ import re
 import sys
 import json
 import time
+import subprocess
 import urllib.request
 import urllib.parse
 import urllib.error
@@ -50,6 +51,8 @@ HIJACK_BLOCKLIST = [
     "138.121.15.230:9002",
     "219.147.245.238:25480",
     "catvod.com",
+    "epg.pw",
+    "mursor.ottiptv.cc",
     "dsdqpub",
     "dsdqbv",
     "207.56.13.146",
@@ -111,13 +114,59 @@ def _get_portal_lock(url: str):
     return nullcontext()
 
 
+def _check_stream_via_curl(url: str, timeout: float = TIMEOUT_SECONDS) -> tuple[bool, float, str]:
+    """Fallback probe via curl for CDNs (e.g. Bytedance NSS) that reject Python urllib TLS/HTTP1.1."""
+    start_t = time.time()
+    cmd = ["curl", "-sS", "-L", "-m", str(int(timeout)), "-A", USER_AGENT]
+    if "mov3.co" in url:
+        cmd += ["-e", "https://mov3.co/"]
+    cmd += ["-w", "\n__CURL_STATUS__:%{http_code}\n__CURL_URL__:%{url_effective}", url]
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 2)
+        latency = (time.time() - start_t) * 1000.0
+        if p.returncode != 0:
+            return False, round(latency, 1), f"curl error rc={p.returncode}"
+        out = p.stdout
+        status_m = re.search(r"__CURL_STATUS__:(\d+)", out)
+        url_m = re.search(r"__CURL_URL__:([^\r\n]+)", out)
+        status = int(status_m.group(1)) if status_m else 0
+        final_url = url_m.group(1).strip() if url_m else url
+        body = out.split("__CURL_STATUS__:")[0]
+        if status != 200:
+            return False, round(latency, 1), f"HTTP Error {status}"
+        if any(b in final_url for b in HIJACK_BLOCKLIST) or any(b in body for b in HIJACK_BODY_BLOCKLIST):
+            return False, 0.0, "Blocked (Ad Hijacked / Pirate Relay Detected)"
+        if "#EXT-X-ENDLIST" in body or "#EXT-X-PLAYLIST-TYPE:VOD" in body:
+            return False, round(latency, 1), "Blocked (VOD/ENDLIST Looping Stream)"
+        if "#EXTM3U" in body and ("#EXTINF" in body or ".ts" in body or ".m4s" in body):
+            seg_lines = [l.strip() for l in body.splitlines() if l.strip() and not l.strip().startswith("#")]
+            if seg_lines and "#EXT-X-STREAM-INF" not in body:
+                seg_url = urllib.parse.urljoin(final_url, seg_lines[0])
+                seg_p = subprocess.run(
+                    ["curl", "-sS", "-L", "-m", str(int(timeout)), "-r", "0-1023", "-A", USER_AGENT,
+                     "-o", "/dev/null", "-w", "%{http_code}:%{size_download}", seg_url],
+                    capture_output=True, text=True, timeout=timeout + 2,
+                )
+                parts = seg_p.stdout.strip().split(":")
+                if len(parts) == 2 and parts[0] in ("200", "206") and int(parts[1]) > 0:
+                    return True, round(latency, 1), "OK (HLS Verified via curl)"
+                return False, round(latency, 1), "Media segment unreachable/timeout"
+            return True, round(latency, 1), "OK (HLS Verified via curl)"
+        return False, round(latency, 1), "Empty or non-HLS payload"
+    except Exception as e:
+        return False, round((time.time() - start_t) * 1000.0, 1), f"curl fallback error: {type(e).__name__}"
+
+
 def check_stream(url: str, timeout: float = TIMEOUT_SECONDS) -> tuple[bool, float, str]:
     """
     Test an HLS/TS/FLV stream URL, serializing shared Xtream/Stalker portals per domain.
     Returns: (is_valid, latency_ms, details)
     """
     with _get_portal_lock(url):
-        return _check_stream_impl(url, timeout)
+        res = _check_stream_impl(url, timeout)
+        if "2k.tstvs.com" in url:
+            time.sleep(0.5)
+        return res
 
 
 def _check_stream_impl(url: str, timeout: float = TIMEOUT_SECONDS) -> tuple[bool, float, str]:
@@ -242,6 +291,8 @@ def _check_stream_impl(url: str, timeout: float = TIMEOUT_SECONDS) -> tuple[bool
 
     except urllib.error.HTTPError as e:
         latency = (time.time() - start_t) * 1000.0
+        if e.code == 403 and ".m3u8" in url.lower():
+            return _check_stream_via_curl(url, timeout)
         return False, round(latency, 1), f"HTTP Error {e.code}"
     except urllib.error.URLError as e:
         latency = (time.time() - start_t) * 1000.0
