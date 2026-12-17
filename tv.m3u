@@ -50,12 +50,12 @@ http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/577966.ts
 #EXTINF:-1 tvg-id="Hub Premier 1 (新加坡官方英超专台 50fps)" tvg-name="Hub Premier 1" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Hub Premier 1 (新加坡官方英超专台 50fps)
 http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/827982.ts
 #EXTINF:-1 tvg-id="Astro Premier League (马来官方英超专台 HD)" tvg-name="Astro Premier League" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Astro Premier League (马来官方英超专台 HD)
-http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/828100.ts
+http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/854447.ts
 #EXTINF:-1 tvg-id="Now Sports 4K 1 (香港 Now 611 英超 4K UHD 50fps)" tvg-name="Now Sports 4K" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Now Sports 4K 1 (香港 Now 611 英超 4K UHD 50fps)
 http://tv.cloudcdn.me:80/live.ts?channelId=132134&uid=10223&deviceMac=00:1A:79:07:07:43&deviceSn=84F4AB37DF6E6
 #EXTINF:-1 tvg-id="LaLiga TV (西甲官方 24H 英语专台 HD)" tvg-name="LaLiga TV" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",LaLiga TV (西甲官方 24H 英语专台 HD)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
-http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/577961.ts
+https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/premier.m3u8
 #EXTINF:-1 tvg-id="beIN SPORTS 3 (西甲官方英语主台 HD)" tvg-name="beIN SPORTS 3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Bein_sports_logo.svg/800px-Bein_sports_logo.svg.png" group-title="体育·赛事",beIN SPORTS 3 (西甲官方英语主台 HD)
 http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/828070.ts
 #EXTINF:-1 tvg-id="beIN SPORTS 1 (西甲/欧冠/法甲英语 50fps)" tvg-name="beIN SPORTS 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Bein_sports_logo.svg/800px-Bein_sports_logo.svg.png" group-title="体育·赛事",beIN SPORTS 1 (西甲/欧冠/法甲英语 50fps)
@@ -201,7 +201,7 @@ http://173.208.212.130:8181/720p/cctv16.m3u8
 #EXTINF:-1 tvg-id="CCTV-16 奥林匹克" tvg-name="CCTV-16 奥林匹克" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-16.png" group-title="央视核心",CCTV-16 奥林匹克
 http://173.208.212.130:8181/720p/cctv16.m3u8
 #EXTINF:-1 tvg-id="CCTV-17 农业农村" tvg-name="CCTV-17 农业农村" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-17.png" group-title="央视核心",CCTV-17 农业农村
-http://222.223.41.27:8888/hls/17/index.m3u8
+http://113.90.154.189:9901/tsfile/live/0017_1.m3u8?key=txiptv&playlive=1&authid=0
 
 # === 核心主流卫视 ===
 #EXTINF:-1 tvg-id="湖南卫视 (高清)" tvg-name="湖南卫视" tvg-logo="https://www.xn--rgv465a.top/tvlogo/湖南卫视.png" group-title="核心卫视",湖南卫视 (高清)
