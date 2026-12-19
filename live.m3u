@@ -82,7 +82,7 @@ http://104.152.209.49:8181/720p/cctv5p.m3u8
 #EXTINF:-1 tvg-id="CCTV-5+ 体育赛事 (超清)" tvg-name="CCTV-5+ 体育赛事 (超清)" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-5+.png" group-title="体育·赛事",CCTV-5+ 体育赛事 (超清)
 http://120.76.248.139/live/bfgd/4200000246.m3u8
 #EXTINF:-1 tvg-id="CCTV-16 奥林匹克 (超清)" tvg-name="CCTV-16 奥林匹克 (超清)" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-16.png" group-title="体育·赛事",CCTV-16 奥林匹克 (超清)
-http://173.208.212.130:8181/720p/cctv16.m3u8
+http://104.152.209.49:8181/720p/cctv16.m3u8
 #EXTINF:-1 tvg-id="CCTV-16 奥林匹克 (超清)" tvg-name="CCTV-16 奥林匹克 (超清)" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-16.png" group-title="体育·赛事",CCTV-16 奥林匹克 (超清)
 http://173.208.212.130:8181/720p/cctv16.m3u8
 
@@ -162,7 +162,7 @@ https://pb-ehs1glsha1juy.akamaized.net/Love_Nature_4K.m3u8
 #EXTINF:-1 tvg-id="Nature Escape (自然风光/治愈系 1080P)" tvg-name="Nature Escape" tvg-logo="https://i.imgur.com/3tivvMm.png" group-title="纪实自然",Nature Escape (自然风光/治愈系 1080P)
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=4597
 #EXTINF:-1 tvg-id="CCTV-9 纪录 (超清)" tvg-name="CCTV-9 纪录" tvg-logo="https://i.imgur.com/3tivvMm.png" group-title="纪实自然",CCTV-9 纪录 (超清)
-http://222.223.41.27:8888/hls/9/index.m3u8
+http://113.90.154.189:9901/tsfile/live/0009_1.m3u8?key=txiptv&playlive=1&authid=0
 
 # === 影院轮播专区 ===
 #EXTINF:-1 tvg-id="美亚电影 HD (经典港产/海外华语大片)" tvg-name="美亚电影 HD" tvg-logo="https://i.imgur.com/Meew6eX.png" group-title="影视影院",美亚电影 HD (经典港产/海外华语大片)
@@ -206,11 +206,11 @@ http://222.223.41.27:8888/hls/12/index.m3u8
 #EXTINF:-1 tvg-id="CCTV-13 新闻" tvg-name="CCTV-13 新闻" tvg-logo="https://i.imgur.com/6MTar6J.png" group-title="央视核心",CCTV-13 新闻
 http://222.223.41.27:8888/hls/13/index.m3u8
 #EXTINF:-1 tvg-id="CCTV-14 少儿" tvg-name="CCTV-14 少儿" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-14.png" group-title="央视核心",CCTV-14 少儿
-http://113.90.154.189:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0
+http://222.223.41.27:8888/hls/14/index.m3u8
 #EXTINF:-1 tvg-id="CCTV-15 音乐" tvg-name="CCTV-15 音乐" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-15.png" group-title="央视核心",CCTV-15 音乐
 http://222.223.41.27:8888/hls/15/index.m3u8
 #EXTINF:-1 tvg-id="CCTV-16 奥林匹克" tvg-name="CCTV-16 奥林匹克" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-16.png" group-title="央视核心",CCTV-16 奥林匹克
-http://173.208.212.130:8181/720p/cctv16.m3u8
+http://104.152.209.49:8181/720p/cctv16.m3u8
 #EXTINF:-1 tvg-id="CCTV-16 奥林匹克" tvg-name="CCTV-16 奥林匹克" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-16.png" group-title="央视核心",CCTV-16 奥林匹克
 http://173.208.212.130:8181/720p/cctv16.m3u8
 #EXTINF:-1 tvg-id="CCTV-17 农业农村" tvg-name="CCTV-17 农业农村" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-17.png" group-title="央视核心",CCTV-17 农业农村
@@ -228,7 +228,7 @@ http://124.90.45.52:9901/tsfile/live/0126_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="北京卫视 (高清)" tvg-name="北京卫视" tvg-logo="https://www.xn--rgv465a.top/tvlogo/北京卫视.png" group-title="核心卫视",北京卫视 (高清)
 http://124.90.45.52:9901/tsfile/live/0127_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="广东卫视 (高清)" tvg-name="广东卫视" tvg-logo="https://www.xn--rgv465a.top/tvlogo/广东卫视.png" group-title="核心卫视",广东卫视 (高清)
-http://120.76.248.139/live/bfgd/4200000092.m3u8
+http://173.208.212.130:8181/720p/gdwshd.m3u8
 
 # === 港澳中文专区 ===
 #EXTINF:-1 tvg-id="TVB 翡翠台" tvg-name="TVB 翡翠台" tvg-logo="https://raw.githubusercontent.com/fanmingming/live/main/tv/logo/tvb.png" group-title="港澳中文",TVB 翡翠台 HD
@@ -254,7 +254,7 @@ http://218.13.139.26:9901/tsfile/live/1081_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="澳门卫视" tvg-name="澳门卫视" group-title="港澳中文",澳门卫视 HD
 http://php.jdshipin.com:8880/TVOD/iptv.php?id=as
 #EXTINF:-1 tvg-id="深圳卫视 (高清)" tvg-name="深圳卫视" tvg-logo="https://www.xn--rgv465a.top/tvlogo/深圳卫视.png" group-title="港澳中文",深圳卫视 (高清)
-http://218.13.139.26:9901/tsfile/live/0126_1.m3u8?key=txiptv&playlive=1&authid=0
+http://120.76.248.139/live/bfgd/4200000100.m3u8
 
 # === 台湾主流频道 ===
 #EXTINF:-1 tvg-id="TVBS 综合台" tvg-name="TVBS 综合台" tvg-logo="https://raw.githubusercontent.com/fanmingming/live/main/tv/logo/tvbs.png" group-title="台湾主流",TVBS 综合台 HD
