@@ -50,7 +50,7 @@ http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/577966.ts
 #EXTINF:-1 tvg-id="Hub Premier 1 (新加坡官方英超专台 50fps)" tvg-name="Hub Premier 1" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Hub Premier 1 (新加坡官方英超专台 50fps)
 http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/827982.ts
 #EXTINF:-1 tvg-id="Astro Premier League (马来官方英超专台 HD)" tvg-name="Astro Premier League" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Astro Premier League (马来官方英超专台 HD)
-http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/828100.ts
+http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/854447.ts
 #EXTINF:-1 tvg-id="Now Sports 4K 1 (香港 Now 611 英超 4K UHD 50fps)" tvg-name="Now Sports 4K" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Now Sports 4K 1 (香港 Now 611 英超 4K UHD 50fps)
 http://tv.cloudcdn.me:80/live.ts?channelId=132134&uid=10223&deviceMac=00:1A:79:07:07:43&deviceSn=84F4AB37DF6E6
 #EXTINF:-1 tvg-id="LaLiga TV (西甲官方 24H 英语专台 HD)" tvg-name="LaLiga TV" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",LaLiga TV (西甲官方 24H 英语专台 HD)
@@ -163,11 +163,11 @@ https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8
 #EXTINF:-1 tvg-id="CCTV-1 综合" tvg-name="CCTV-1 综合" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-1.png" group-title="央视核心",CCTV-1 综合
 http://222.223.41.27:8888/hls/1/index.m3u8
 #EXTINF:-1 tvg-id="CCTV-2 财经" tvg-name="CCTV-2 财经" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-2.png" group-title="央视核心",CCTV-2 财经
-http://222.223.41.27:8888/hls/2/index.m3u8
+http://113.90.154.189:9901/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV-3 综艺" tvg-name="CCTV-3 综艺" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-3.png" group-title="央视核心",CCTV-3 综艺
-http://222.223.41.27:8888/hls/3/index.m3u8
+http://113.90.154.189:9901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV-4 中文国际" tvg-name="CCTV-4 中文国际" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-4.png" group-title="央视核心",CCTV-4 中文国际
-http://222.223.41.27:8888/hls/4/index.m3u8
+http://113.90.154.189:9901/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV-5 体育" tvg-name="CCTV-5 体育" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-5.png" group-title="央视核心",CCTV-5 体育
 http://104.152.209.49:8181/720p/cctv5.m3u8
 #EXTINF:-1 tvg-id="CCTV-5 体育" tvg-name="CCTV-5 体育" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-5.png" group-title="央视核心",CCTV-5 体育
@@ -179,7 +179,7 @@ http://104.152.209.49:8181/720p/cctv5p.m3u8
 #EXTINF:-1 tvg-id="CCTV-6 电影" tvg-name="CCTV-6 电影" tvg-logo="https://i.imgur.com/rFiaef7.png" group-title="央视核心",CCTV-6 电影
 http://222.223.41.27:8888/hls/6/index.m3u8
 #EXTINF:-1 tvg-id="CCTV-7 国防军事" tvg-name="CCTV-7 国防军事" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-7.png" group-title="央视核心",CCTV-7 国防军事
-http://222.223.41.27:8888/hls/7/index.m3u8
+http://113.90.154.189:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV-8 电视剧" tvg-name="CCTV-8 电视剧" tvg-logo="https://i.imgur.com/3tivvMm.png" group-title="央视核心",CCTV-8 电视剧
 http://222.223.41.27:8888/hls/8/index.m3u8
 #EXTINF:-1 tvg-id="CCTV-9 纪录" tvg-name="CCTV-9 纪录" tvg-logo="https://i.imgur.com/3tivvMm.png" group-title="央视核心",CCTV-9 纪录
