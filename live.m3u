@@ -6,7 +6,7 @@ http://138.59.177.78:9999/play/a0gl/index.m3u8
 #EXTINF:-1 tvg-id="T2 Tennis Channel (官方专业二台 720P/美网现场·纯正英语)" tvg-name="T2 Tennis" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Tennis_Channel_2016_logo.svg/800px-Tennis_Channel_2016_logo.svg.png" group-title="体育·赛事",T2 Tennis Channel (官方专业二台 720P/美网现场·纯正英语)
 https://ttc-tennischannelus-firetv.amagi.tv/playlist720p.m3u8
 #EXTINF:-1 tvg-id="TSN Sports 体育专线 (北美美网持权 1080P/纯正英语)" tvg-name="TSN Sports" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/The_Sports_Network_Logo.svg/800px-The_Sports_Network_Logo.svg.png" group-title="体育·赛事",TSN Sports 体育专线 (北美美网持权 1080P/纯正英语)
-https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/tsn1.m3u8
+https://d3pnbvng3bx2nj.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rds8g35qfqrnv/TSN_The_Ocho.m3u8
 #EXTINF:-1 tvg-id="NBC Sports NOW (美国国家体育台 720P/纯正英语)" tvg-name="NBC Sports NOW" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/NBC_Sports_logo_2023.svg/800px-NBC_Sports_logo_2023.svg.png" group-title="体育·赛事",NBC Sports NOW (美国国家体育台 720P/纯正英语)
 https://lgcp-xumoent-ch1022-tv4ya.fast.nbcuni.com/live/master_3.m3u8
 #EXTINF:-1 tvg-id="ESPN 1 HD (北美原版英语)" tvg-name="ESPN 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/800px-ESPN_wordmark.svg.png" group-title="体育·赛事",ESPN 1 HD (北美原版英语)
@@ -46,17 +46,17 @@ https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/skysportp.m3u8
 #EXTINF:-1 tvg-id="Sky Sports Main Event (英国天空体育主赛事台 HD)" tvg-name="Sky Sports Main Event" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Sky_Sports_logo_2020.svg/800px-Sky_Sports_logo_2020.svg.png" group-title="体育·赛事",Sky Sports Main Event (英国天空体育主赛事台 HD)
 http://tv.cloudcdn.me:80/live.ts?channelId=284&uid=10223&deviceMac=00:1A:79:07:07:43&deviceSn=84F4AB37DF6E6
 #EXTINF:-1 tvg-id="Sky Sports Main Event (英国天空体育主赛事台 HD)" tvg-name="Sky Sports Main Event" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Sky_Sports_logo_2020.svg/800px-Sky_Sports_logo_2020.svg.png" group-title="体育·赛事",Sky Sports Main Event (英国天空体育主赛事台 HD)
-https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/skysportm.m3u8
+http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/577978.ts
 #EXTINF:-1 tvg-id="TNT Sports 1 (英国 TNT 英超/欧冠 50fps)" tvg-name="TNT Sports 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TNT_Sports_2023_logo.svg/800px-TNT_Sports_2023_logo.svg.png" group-title="体育·赛事",TNT Sports 1 (英国 TNT 英超/欧冠 50fps)
 http://tv.cloudcdn.me:80/live.ts?channelId=268&uid=10223&deviceMac=00:1A:79:07:07:43&deviceSn=84F4AB37DF6E6
 #EXTINF:-1 tvg-id="TNT Sports 1 (英国 TNT 英超/欧冠 50fps)" tvg-name="TNT Sports 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TNT_Sports_2023_logo.svg/800px-TNT_Sports_2023_logo.svg.png" group-title="体育·赛事",TNT Sports 1 (英国 TNT 英超/欧冠 50fps)
-https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/tntsport1.m3u8
+http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/578001.ts
 #EXTINF:-1 tvg-id="TNT Sports 2 (英国 TNT 英超/欧战 HD)" tvg-name="TNT Sports 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TNT_Sports_2023_logo.svg/800px-TNT_Sports_2023_logo.svg.png" group-title="体育·赛事",TNT Sports 2 (英国 TNT 英超/欧战 HD)
 http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/577966.ts
 #EXTINF:-1 tvg-id="Hub Premier 1 (新加坡官方英超专台 50fps)" tvg-name="Hub Premier 1" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Hub Premier 1 (新加坡官方英超专台 50fps)
 http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/827982.ts
 #EXTINF:-1 tvg-id="Astro Premier League (马来官方英超专台 HD)" tvg-name="Astro Premier League" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Astro Premier League (马来官方英超专台 HD)
-http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/828100.ts
+http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/854447.ts
 #EXTINF:-1 tvg-id="Astro Premier League (马来官方英超专台 HD)" tvg-name="Astro Premier League" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Astro Premier League (马来官方英超专台 HD)
 http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/828100.ts
 #EXTINF:-1 tvg-id="Now Sports 4K 1 (香港 Now 611 英超 4K UHD 50fps)" tvg-name="Now Sports 4K" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Now Sports 4K 1 (香港 Now 611 英超 4K UHD 50fps)
@@ -66,7 +66,7 @@ http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/577961.ts
 #EXTINF:-1 tvg-id="beIN SPORTS 3 (西甲官方英语主台 HD)" tvg-name="beIN SPORTS 3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Bein_sports_logo.svg/800px-Bein_sports_logo.svg.png" group-title="体育·赛事",beIN SPORTS 3 (西甲官方英语主台 HD)
 http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/828070.ts
 #EXTINF:-1 tvg-id="beIN SPORTS 3 (西甲官方英语主台 HD)" tvg-name="beIN SPORTS 3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Bein_sports_logo.svg/800px-Bein_sports_logo.svg.png" group-title="体育·赛事",beIN SPORTS 3 (西甲官方英语主台 HD)
-https://raw.githubusercontent.com/jrpahe-del/M3U8/refs/heads/main/beinau3.m3u8
+http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/828070.ts
 #EXTINF:-1 tvg-id="beIN SPORTS 1 (西甲/欧冠/法甲英语 50fps)" tvg-name="beIN SPORTS 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Bein_sports_logo.svg/800px-Bein_sports_logo.svg.png" group-title="体育·赛事",beIN SPORTS 1 (西甲/欧冠/法甲英语 50fps)
 http://2k.tstvs.com/live/047306b75f/b5a06cc482d6/828072.ts
 #EXTINF:-1 tvg-id="Premier Sports 2 (英国西甲/杯赛英语 HD)" tvg-name="Premier Sports 2" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="体育·赛事",Premier Sports 2 (英国西甲/杯赛英语 HD)
@@ -76,13 +76,13 @@ http://m3u.tvcluboficial.com/free/oct/oct/90.m3u8
 #EXTINF:-1 tvg-id="CCTV-5 体育 (超清)" tvg-name="CCTV-5 体育 (超清)" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-5.png" group-title="体育·赛事",CCTV-5 体育 (超清)
 http://104.152.209.49:8181/720p/cctv5.m3u8
 #EXTINF:-1 tvg-id="CCTV-5 体育 (超清)" tvg-name="CCTV-5 体育 (超清)" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-5.png" group-title="体育·赛事",CCTV-5 体育 (超清)
-http://118.122.144.115:8888/newlive/live/hls/5/live.m3u8
+http://222.223.41.27:8888/hls/5/index.m3u8
 #EXTINF:-1 tvg-id="CCTV-5+ 体育赛事 (超清)" tvg-name="CCTV-5+ 体育赛事 (超清)" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-5+.png" group-title="体育·赛事",CCTV-5+ 体育赛事 (超清)
 http://104.152.209.49:8181/720p/cctv5p.m3u8
 #EXTINF:-1 tvg-id="CCTV-5+ 体育赛事 (超清)" tvg-name="CCTV-5+ 体育赛事 (超清)" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-5+.png" group-title="体育·赛事",CCTV-5+ 体育赛事 (超清)
 http://120.76.248.139/live/bfgd/4200000246.m3u8
 #EXTINF:-1 tvg-id="CCTV-16 奥林匹克 (超清)" tvg-name="CCTV-16 奥林匹克 (超清)" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-16.png" group-title="体育·赛事",CCTV-16 奥林匹克 (超清)
-http://173.208.212.130:8181/720p/cctv16.m3u8
+http://104.152.209.49:8181/720p/cctv16.m3u8
 #EXTINF:-1 tvg-id="CCTV-16 奥林匹克 (超清)" tvg-name="CCTV-16 奥林匹克 (超清)" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-16.png" group-title="体育·赛事",CCTV-16 奥林匹克 (超清)
 http://173.208.212.130:8181/720p/cctv16.m3u8
 
@@ -176,7 +176,7 @@ https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8
 #EXTINF:-1 tvg-id="CCTV-1 综合" tvg-name="CCTV-1 综合" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-1.png" group-title="央视核心",CCTV-1 综合
 http://222.223.41.27:8888/hls/1/index.m3u8
 #EXTINF:-1 tvg-id="CCTV-2 财经" tvg-name="CCTV-2 财经" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-2.png" group-title="央视核心",CCTV-2 财经
-http://113.90.154.189:9901/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0
+http://222.223.41.27:8888/hls/2/index.m3u8
 #EXTINF:-1 tvg-id="CCTV-3 综艺" tvg-name="CCTV-3 综艺" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-3.png" group-title="央视核心",CCTV-3 综艺
 http://222.223.41.27:8888/hls/3/index.m3u8
 #EXTINF:-1 tvg-id="CCTV-4 中文国际" tvg-name="CCTV-4 中文国际" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-4.png" group-title="央视核心",CCTV-4 中文国际
@@ -210,7 +210,7 @@ http://222.223.41.27:8888/hls/14/index.m3u8
 #EXTINF:-1 tvg-id="CCTV-15 音乐" tvg-name="CCTV-15 音乐" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-15.png" group-title="央视核心",CCTV-15 音乐
 http://222.223.41.27:8888/hls/15/index.m3u8
 #EXTINF:-1 tvg-id="CCTV-16 奥林匹克" tvg-name="CCTV-16 奥林匹克" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-16.png" group-title="央视核心",CCTV-16 奥林匹克
-http://173.208.212.130:8181/720p/cctv16.m3u8
+http://104.152.209.49:8181/720p/cctv16.m3u8
 #EXTINF:-1 tvg-id="CCTV-16 奥林匹克" tvg-name="CCTV-16 奥林匹克" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-16.png" group-title="央视核心",CCTV-16 奥林匹克
 http://173.208.212.130:8181/720p/cctv16.m3u8
 #EXTINF:-1 tvg-id="CCTV-17 农业农村" tvg-name="CCTV-17 农业农村" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-17.png" group-title="央视核心",CCTV-17 农业农村
