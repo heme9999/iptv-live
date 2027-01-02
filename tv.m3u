@@ -116,6 +116,12 @@ https://tvtokyo.mov3.co/hls/tvtokyo.m3u8
 https://d1flvb4iqlercm.cloudfront.net/live/live_1080p_2nd.m3u8
 
 # === 国际主流资讯 (美英官方直连·无广告插播) ===
+#EXTINF:-1 tvg-id="CNN International (CNN 国际台 官方 1080P)" tvg-name="CNN International" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/CNN.svg/512px-CNN.svg.png" group-title="国际资讯",CNN International (CNN 国际台 官方 1080P)
+https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8
+#EXTINF:-1 tvg-id="CNN International (CNN 国际台 HEVC 备用)" tvg-name="CNN International" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/CNN.svg/512px-CNN.svg.png" group-title="国际资讯",CNN International (CNN 国际台 HEVC 备用)
+http://212.5.144.156:8080/cnn/index.m3u8
+#EXTINF:-1 tvg-id="CNN Fast (CNN 官方快讯精编 1080P)" tvg-name="CNN Fast" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/CNN.svg/512px-CNN.svg.png" group-title="国际资讯",CNN Fast (CNN 官方快讯精编 1080P)
+https://d2sybdl23b9psq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-bocx3i7bjz0dg/CNNFAST_GB.m3u8
 #EXTINF:-1 tvg-id="Sky News (英国 Sky 伦敦总部 24H直播)" tvg-name="Sky News" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Sky_News_2018.svg/960px-Sky_News_2018.svg.png" group-title="国际资讯",Sky News (英国 Sky 伦敦总部 24H直播)
 https://raw.githubusercontent.com/heme9999/iptv-live/main/sky_news.m3u8
 #EXTINF:-1 tvg-id="LiveNOW from FOX (美国福克斯官方 720P 流畅直连)" tvg-name="LiveNOW from FOX" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Fox_News_Channel_logo.svg/960px-Fox_News_Channel_logo.svg.png" group-title="国际资讯",LiveNOW from FOX (美国福克斯官方 720P 流畅直连)
